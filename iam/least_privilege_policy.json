@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowReadIncomingS3Objects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::mariia-lab4-bucket/incoming/*"
+    },
+    {
+      "Sid": "AllowDynamoDBWriteAndAtomicUpdate",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:eu-north-1:034327894542:table/Lab4"
+    },
+    {
+      "Sid": "AllowSendFailureToSQS",
+      "Effect": "Allow",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:eu-north-1:034327894542:Lab4FailureQueue"
+    }
+  ]
+}
